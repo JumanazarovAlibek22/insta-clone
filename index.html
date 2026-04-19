@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>InstaHub | Instagram Klon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <div class="header-content">
+        <div class="logo" onclick="showPage('feed')">📸 InstaHub</div>
+        <div class="search-box">
+            🔍 <input type="text" id="searchInput" placeholder="Qidirish..." onkeyup="searchUsers()">
+        </div>
+        <div class="nav-icons">
+            <button onclick="showPage('feed')">🏠</button>
+            <button onclick="showCreatePostModal()">➕</button>
+            <button onclick="showPage('profile')">👤</button>
+        </div>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="feed">
+        <!-- Stories -->
+        <div class="stories" id="storiesList"></div>
+        
+        <!-- Feed Page -->
+        <div id="feedPage" class="page active">
+            <div id="feedPosts"></div>
+        </div>
+        
+        <!-- Profile Page -->
+        <div id="profilePage" class="page">
+            <div id="profileInfo"></div>
+            <div id="profilePosts" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 20px;"></div>
+        </div>
+    </div>
+    
+    <div class="sidebar">
+        <div class="profile-card" id="sidebarProfile"></div>
+        <div class="suggestions">
+            <div class="suggestions-header">
+                <span style="color:#8e8e8e;">Tavsiyalar</span>
+                <span style="cursor:pointer;" onclick="loadSuggestions()">Yangilash</span>
+            </div>
+            <div id="suggestionsList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Post Modal -->
+<div id="postModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Yangi post yaratish</h3>
+            <button onclick="closeModal('postModal')" style="background:none; border:none; font-size:24px;">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="create-post-area">
+                <div class="post-preview" id="postPreview">📷 Rasm uchun link kiriting</div>
+                <input type="text" id="postImageUrl" placeholder="Rasm URL manzili">
+                <textarea id="postCaption" placeholder="Izoh..." rows="3"></textarea>
+                <button class="btn-primary" onclick="createPost()" style="width:100%;">📤 Joylash</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Story Modal -->
+<div id="storyModal" class="modal">
+    <div class="modal-content story-modal-content">
+        <div class="modal-header" style="background:black; color:white; border:none;">
+            <span id="storyUsername"></span>
+            <button onclick="closeModal('storyModal')" style="background:none; border:none; color:white; font-size:24px;">✕</button>
+        </div>
+        <div class="story-view">
+            <img id="storyImage" src="" alt="">
+        </div>
+    </div>
+</div>
+
+<!-- Comments Modal -->
+<div id="commentsModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Kommentariyalar</h3>
+            <button onclick="closeModal('commentsModal')" style="background:none; border:none; font-size:24px;">✕</button>
+        </div>
+        <div class="modal-body" id="commentsList" style="max-height: 400px; overflow-y: auto;"></div>
+        <div class="comment-input">
+            <input type="text" id="newComment" placeholder="Kommentariya qo'shing...">
+            <button onclick="addComment()">Joylash</button>
+        </div>
+    </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
